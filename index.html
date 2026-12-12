@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Memory 400 · Happy Birthday</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Playfair+Display:ital,wght@0,400..700;1,400..700&family=IBM+Plex+Mono:wght@500;600&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/phim.css">
+</head>
+<body>
+
+<!-- Màn nạp phim (chỉ hiện lần đầu mở web) -->
+<div class="nap-phim" id="nap-phim">
+  <span class="mono">Đang nạp phim · Memory 400 · 24 kiểu</span>
+  <div class="lcd-lon" id="lcd-nam">'21</div>
+  <div class="vach-nap" id="vach-nap"></div>
+  <span class="mono" style="opacity:.5">chạm để bỏ qua</span>
+</div>
+
+<!-- KHUNG NGẮM -->
+<section class="hero-ngam">
+  <div class="khung-ngam">
+    <div class="anh-phim">
+      <!-- Ảnh bìa: thay bằng <img src="anh/bia.jpg" alt=""> -->
+      <div class="trong-anh">ảnh bìa · ảnh ngang đẹp nhất của bạn ấy</div>
+    </div>
+    <div class="goc"></div>
+    <div class="tam"></div>
+    <div class="thong-so tren">
+      <span><span class="cham-do"></span>AF · ISO 400</span>
+      <span>f/2.8 · 1/125</span>
+      <span class="so-kieu">01</span>
+    </div>
+    <div class="thong-so duoi">
+      <span>BESTIE SINCE <span data-nam-quen></span></span>
+      <span class="thang-do"><span>-2</span><span>··</span><span>-1</span><span>··</span><span class="kim">▲0</span><span>··</span><span>+1</span><span>··</span><span>+2</span></span>
+      <span>24 EXP</span>
+    </div>
+    <div class="chu-hero">
+      <span class="mono">Happy Birthday ·  Cuộn phim kỷ niệm</span>
+      <h1 class="ten-lon" data-ten></h1>
+    </div>
+    <span class="dau-ngay lon" data-ngay-sinh></span>
+  </div>
+</section>
+
+<!-- Lời mở -->
+<section class="loi-mo">
+  <span class="mono hien">Trước khi xem</span>
+  <p class="lon hien tre-1">
+    Có những khoảnh khắc chỉ chụp một lần là đủ nhớ cả đời.
+    Đây là <em>cuộn phim của tụi mình</em>, từ <span data-nam-quen></span> tới hôm nay,
+    tráng lại để tặng cậu.
+  </p>
+</section>
+
+<!-- Dải phim chạy ngang -->
+<div class="dai-phim">
+  <div class="ray" id="ray-phim"></div>
+</div>
+
+<!-- Thông số tình bạn -->
+<section class="thong-so-tinh-ban">
+  <div class="luoi">
+    <div class="o hien"><span class="mono">Thời gian phơi sáng</span><b id="d-nam">0</b><p>năm làm bạn</p></div>
+    <div class="o hien tre-1"><span class="mono">Số ngày</span><b id="d-ngay">0</b><p>ngày có nhau trong đời</p></div>
+    <div class="o hien tre-2"><span class="mono">Số giờ</span><b id="d-gio">0</b><p>giờ, và vẫn đang tăng</p></div>
+    <div class="o hien tre-3"><span class="mono">Số kiểu còn lại</span><b>∞</b><p>khoảnh khắc chưa chụp</p></div>
+  </div>
+</section>
+
+<!-- Bao phim: mục lục -->
+<section class="bao-phim">
+  <div class="dau">
+    <h2 class="hien">Trong cuộn phim<br><em>này có gì?</em></h2>
+    <span class="mono hien" style="color:var(--chu-nhat)">05 cuộn · bấm để xem</span>
+  </div>
+  <div class="luoi">
+    <a class="the-cuon hien" href="hanhtrinh.html">
+      <figure class="anh-in"><div class="anh-phim" style="--ti-le:4/5"><div class="trong-anh">cuộn 02</div><span class="dau-ngay" data-ngay="2021"></span></div></figure>
+      <span class="mono">Cuộn 02</span><h3>Hành trình</h3><p>Từng năm một, từ <span data-nam-quen></span> tới giờ.</p>
+    </a>
+    <a class="the-cuon hien tre-1" href="album.html">
+      <figure class="anh-in"><div class="anh-phim" style="--ti-le:4/5"><div class="trong-anh">cuộn 03</div><span class="dau-ngay" data-ngay="2023"></span></div></figure>
+      <span class="mono">Cuộn 03</span><h3>Album</h3><p>Tờ contact sheet của tụi mình.</p>
+    </a>
+    <a class="the-cuon hien tre-2" href="sotay.html">
+      <figure class="anh-in"><div class="anh-phim" style="--ti-le:4/5"><div class="trong-anh">cuộn 04</div><span class="dau-ngay" data-ngay="2024"></span></div></figure>
+      <span class="mono">Cuộn 04</span><h3>Sổ tay</h3><p>Vé, hóa đơn, ảnh rửa dư, gom hết vào đây.</p>
+    </a>
+    <a class="the-cuon hien tre-3" href="loichuc.html">
+      <figure class="anh-in"><div class="anh-phim" style="--ti-le:4/5"><div class="trong-anh">cuộn 05</div><span class="dau-ngay" data-ngay="2025"></span></div></figure>
+      <span class="mono">Cuộn 05</span><h3>Lá thư</h3><p>Tráng trong phòng tối, đọc chậm thôi.</p>
+    </a>
+    <a class="the-cuon hien tre-3" href="banhkem.html">
+      <figure class="anh-in"><div class="anh-phim" style="--ti-le:4/5"><div class="trong-anh">cuộn 06</div><span class="dau-ngay" data-ngay="2026"></span></div></figure>
+      <span class="mono">Cuộn 06</span><h3>Kiểu cuối</h3><p>Thổi nến, rồi bấm máy.</p>
+    </a>
+  </div>
+</section>
+
+<footer class="chan-phim">
+  <div class="tiep">
+    <p class="lon">Tua phim<br><em>tiếp nhé.</em></p>
+    <a class="nut" href="hanhtrinh.html">Cuộn 02 · Hành trình <span class="mui">→</span></a>
+  </div>
+  <div class="duoi"><span>Memory 400 · Frame 01</span><span>Developed with love for <span data-ten></span></span></div>
+</footer>
+
+<script src="js/phim.js"></script>
+<script>
+  /* Ảnh cho dải phim chạy ngang: điền đường dẫn ảnh vào đây */
+  const DAI_PHIM = [
+    { anh: "", ngay: "2021-09-15" },
+    { anh: "", ngay: "2022-03-02" },
+    { anh: "", ngay: "2022-07-20" },
+    { anh: "", ngay: "2023-01-28" },
+    { anh: "", ngay: "2023-10-10" },
+    { anh: "", ngay: "2024-05-19" },
+    { anh: "", ngay: "2025-08-08" },
+    { anh: "", ngay: "2026-12-12" },
+  ];
+  const khung = DAI_PHIM.map((a, i) => `
+    <div class="o">
+      <span class="vach">MEMORY 400 ▸ ${i + 1} ▸ ${i + 1}A</span>
+      <div class="anh-phim">${oAnh(a.anh, "kiểu " + (i + 1))}<span class="dau-ngay">${ngayIn(a.ngay)}</span></div>
+    </div>`).join("");
+  document.getElementById("ray-phim").innerHTML = khung + khung;
+
+  /* Đếm thời gian */
+  const batDau = new Date(CAU_HINH.ngayQuen + "T00:00:00");
+  function dem() {
+    const s = Math.max(0, (Date.now() - batDau) / 1000);
+    document.getElementById("d-nam").textContent = Math.floor(s / 86400 / 365.25);
+    document.getElementById("d-ngay").textContent = Math.floor(s / 86400).toLocaleString("vi-VN");
+    document.getElementById("d-gio").textContent = Math.floor(s / 3600).toLocaleString("vi-VN");
+  }
+  dem(); setInterval(dem, 1000);
+
+  /* Màn nạp phim: năm chạy từ lúc quen tới nay, rồi bấm máy */
+  const napPhim = document.getElementById("nap-phim");
+  if (sessionStorage.getItem("daNapPhim")) {
+    napPhim.remove();
+  } else {
+    document.body.classList.add("dang-khoa");
+    const vach = document.getElementById("vach-nap");
+    const soNam = NAM_NAY - NAM_QUEN;
+    for (let i = 0; i <= soNam; i++) vach.insertAdjacentHTML("beforeend", "<i></i>");
+    const lcd = document.getElementById("lcd-nam");
+    let i = 0;
+    const chay = setInterval(() => {
+      lcd.textContent = "'" + String(NAM_QUEN + i).slice(2);
+      vach.children[i].classList.add("sang");
+      if (++i > soNam) clearInterval(chay);
+    }, 2200 / (soNam + 1));
+    const xong = () => {
+      if (napPhim.classList.contains("xong")) return;
+      clearInterval(chay);
+      sessionStorage.setItem("daNapPhim", "1");
+      chopFlash();
+      napPhim.classList.add("xong");
+      document.body.classList.remove("dang-khoa");
+      setTimeout(() => napPhim.remove(), 600);
+    };
+    setTimeout(xong, 3000);
+    napPhim.addEventListener("click", xong);
+  }
+</script>
+</body>
+</html>

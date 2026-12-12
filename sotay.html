@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sổ tay · Memory 400</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Playfair+Display:ital,wght@0,400..700;1,400..700&family=IBM+Plex+Mono:wght@500;600&family=VT323&family=Dancing+Script:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/phim.css">
+<link rel="stylesheet" href="css/sotay.css">
+</head>
+<body>
+
+<header class="mo-cuon">
+  <div>
+    <span class="mono hien">Cuộn 04 · Sổ tay</span>
+    <h1 class="tieu-de hien tre-1">Những thứ nhỏ xíu<br><em>tớ giữ lại.</em></h1>
+  </div>
+  <p class="dan hien tre-2">
+    Vé xem phim, hóa đơn trà sữa, mấy tấm ảnh rửa dư… gom hết vào một cuốn sổ.
+    Bấm vào trang bên phải để lật tới, trang bên trái để lật lại.
+  </p>
+</header>
+
+<!--
+  =========================================================
+  CUỐN SỔ GỒM 4 TỜ (class "to"), mỗi tờ có 2 mặt:
+  "mat truoc" = trang bên phải, "mat sau" = trang bên trái khi đã lật.
+  Đổi ảnh: thay <div class="trong-anh">...</div> bằng <img src="anh/ten.jpg" alt="">
+  Đổi chữ: sửa trực tiếp nội dung bên dưới.
+  =========================================================
+-->
+<section class="ban-lam-viec">
+  <div class="san-sach hien">
+    <div class="sach dong-dau" id="sach">
+
+      <!-- ============ TỜ 1 ============ -->
+      <div class="to">
+        <!-- Bìa trước -->
+        <div class="mat truoc bia">
+          <div class="day-thun"></div>
+          <div class="khung-kim"></div>
+          <div class="noi-dung-bia">
+            <span class="mono-nho">Memory 400 · since <span data-nam-quen></span></span>
+            <div class="cua-so"><div class="anh-phim"><div class="trong-anh">ảnh bìa sổ</div></div></div>
+            <div class="ten-so">Sổ tay</div>
+            <span class="mono-nho" style="margin-top:2cqw">của <span data-ten></span> & tớ</span>
+          </div>
+        </div>
+        <!-- Trang lót bìa -->
+        <div class="mat sau lot">
+          <div class="the-so-huu">
+            <span class="mono-nho">Ex Libris</span>
+            <p>Cuốn sổ này thuộc về</p>
+            <div class="ten" data-ten></div>
+            <p>và được làm bởi một người bạn<br>rất thương cậu, <span data-ten-minh></span>.</p>
+          </div>
+          <svg class="hoa-ep" viewBox="0 0 60 130" style="width:17cqw;left:8%;bottom:6%;transform:rotate(-14deg)">
+            <path d="M30 128 C27 100 33 70 30 30" stroke="#9C7A6E" stroke-width="1.4" fill="none"/>
+            <ellipse cx="22" cy="92" rx="8" ry="3.2" fill="#BFA096" transform="rotate(-35 22 92)"/>
+            <ellipse cx="38" cy="76" rx="8" ry="3.2" fill="#BFA096" transform="rotate(35 38 76)"/>
+            <ellipse cx="23" cy="60" rx="7" ry="2.8" fill="#C9AAA0" transform="rotate(-35 23 60)"/>
+            <g fill="#E9A3B6" opacity=".9"><circle cx="30" cy="18" r="7"/><circle cx="21" cy="25" r="7"/><circle cx="39" cy="25" r="7"/><circle cx="24" cy="34" r="6"/><circle cx="36" cy="34" r="6"/></g>
+            <circle cx="30" cy="27" r="4" fill="#D9738F"/>
+          </svg>
+          <svg class="hoa-ep" viewBox="0 0 60 130" style="width:12cqw;right:9%;top:7%;transform:rotate(160deg);opacity:.6">
+            <path d="M30 128 C27 100 33 70 30 30" stroke="#9C7A6E" stroke-width="1.4" fill="none"/>
+            <ellipse cx="22" cy="92" rx="8" ry="3.2" fill="#BFA096" transform="rotate(-35 22 92)"/>
+            <g fill="#F2B6A6"><circle cx="30" cy="20" r="8"/><circle cx="22" cy="28" r="7"/><circle cx="38" cy="28" r="7"/></g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- ============ TỜ 2 ============ -->
+      <div class="to">
+        <!-- Trang 1: Lần đầu -->
+        <div class="mat truoc">
+          <div class="trong-trang">
+            <div class="tieu-de-trang">Lần đầu.</div>
+            <div class="mono-nho">Trang 01 · <span data-nam-quen></span></div>
+          </div>
+          <figure class="anh-dan co-goc" style="left:10%;top:24%;width:58cqw;--r:-3deg">
+            <div class="anh-phim"><div class="trong-anh">ảnh lần đầu gặp</div><span class="dau-ngay" data-ngay="2021-09-15"></span></div>
+          </figure>
+          <span class="washi" style="right:6%;top:21%;--r:28deg"></span>
+          <div class="ve-dan" style="right:7%;top:58%;--r:7deg">
+            <div class="than"><span class="mono-nho">Admit two</span><b>Hôm đó</b><span class="mono-nho">Ghi nơi gặp vào đây</span></div>
+            <div class="cuong">No. 0001</div>
+          </div>
+          <p class="chu-tay dat" style="left:10%;bottom:9%;width:60%;transform:rotate(-2deg)">hồi đó ai mà biết sẽ thân tới giờ ha…</p>
+          <span class="so-trang-nho">01</span>
+        </div>
+        <!-- Trang 2: Ảnh ghép -->
+        <div class="mat sau">
+          <div class="trong-trang">
+            <div class="tieu-de-trang">Mấy tấm rửa dư.</div>
+            <div class="mono-nho">Trang 02 · 2022 — 2023</div>
+          </div>
+          <figure class="anh-dan" style="left:9%;top:23%;width:44cqw;--r:-5deg">
+            <span class="washi tron" style="left:10cqw;top:-3cqw;--r:-4deg;width:20cqw"></span>
+            <div class="anh-phim"><div class="trong-anh">ảnh 1</div><span class="dau-ngay" data-ngay="2022-03-02"></span></div>
+            <figcaption>ăn là chân ái</figcaption>
+          </figure>
+          <figure class="anh-dan" style="right:8%;top:31%;width:40cqw;--r:6deg">
+            <span class="washi cham" style="left:9cqw;top:-3cqw;--r:5deg;width:20cqw"></span>
+            <div class="anh-phim" style="--ti-le:1"><div class="trong-anh">ảnh 2</div><span class="dau-ngay" data-ngay="2022-07-20"></span></div>
+            <figcaption>chụp lén nè</figcaption>
+          </figure>
+          <div class="mau-phim" style="left:13%;bottom:9%;--r:-2deg">
+            <div class="anh-phim"><div class="trong-anh">3</div></div>
+            <div class="anh-phim"><div class="trong-anh">4</div></div>
+            <div class="anh-phim"><div class="trong-anh">5</div></div>
+            <div class="anh-phim"><div class="trong-anh">6</div></div>
+          </div>
+          <span class="so-trang-nho">02</span>
+        </div>
+      </div>
+
+      <!-- ============ TỜ 3 ============ -->
+      <div class="to">
+        <!-- Trang 3: Những thứ nhỏ xíu -->
+        <div class="mat truoc">
+          <div class="trong-trang">
+            <div class="tieu-de-trang">Hồ sơ của cậu.</div>
+            <div class="mono-nho">Trang 03 · tớ thuộc lòng hết</div>
+          </div>
+          <div class="giay-ke-nho" style="left:9%;right:9%;top:25%;--r:-1deg">
+            <span class="washi" style="left:50%;top:-3cqw;margin-left:-12cqw;--r:-3deg"></span>
+            <h4>Những thứ nhỏ xíu</h4>
+            <ul>
+              <li><b>Món ruột</b> điền vào đây</li>
+              <li><b>Đồ uống</b> trà sữa ít đường?</li>
+              <li><b>Bài hát</b> bài cậu nghe hoài</li>
+              <li><b>Câu cửa miệng</b> “…”</li>
+              <li><b>Màu</b> hồng, dĩ nhiên rồi</li>
+              <li><b>Tật xấu</b> trễ hẹn 15 phút</li>
+              <li><b>Điểm mạnh</b> cười là hết giận</li>
+            </ul>
+          </div>
+          <figure class="anh-dan co-goc" style="right:9%;bottom:7%;width:30cqw;--r:5deg">
+            <div class="anh-phim" style="--ti-le:1"><div class="trong-anh">ảnh nhỏ</div></div>
+          </figure>
+          <span class="so-trang-nho">03</span>
+        </div>
+        <!-- Trang 4: Hóa đơn -->
+        <div class="mat sau">
+          <div class="trong-trang">
+            <div class="tieu-de-trang">Tổng kết.</div>
+            <div class="mono-nho">Trang 04 · không hoàn tiền</div>
+          </div>
+          <div class="hoa-don" style="left:10%;top:23%;width:50cqw;--r:-2.5deg">
+            <span class="washi ke" style="left:13cqw;top:-2.4cqw;--r:3deg;width:22cqw"></span>
+            <div class="dau-hd"><b>HÓA ĐƠN TÌNH BẠN</b><span data-nam-quen></span> — <span data-nam-nay></span></div>
+            <div class="dong"><span>Trà sữa</span><span>x ∞</span></div>
+            <div class="dong"><span>Nghe tâm sự</span><span>x 999+</span></div>
+            <div class="dong"><span>Giận nhau</span><span>x 3</span></div>
+            <div class="dong"><span>Làm lành</span><span>x 3</span></div>
+            <div class="dong"><span>Chụp ảnh dìm</span><span>x 214</span></div>
+            <div class="dong"><span>Ở bên nhau</span><span>x <span data-so-nam></span> năm</span></div>
+            <div class="dong tong"><span>TỔNG</span><span>VÔ GIÁ</span></div>
+            <div class="cam-on">cảm ơn quý khách ♡</div>
+          </div>
+          <figure class="anh-dan" style="right:7%;top:46%;width:30cqw;--r:7deg">
+            <div class="anh-phim"><div class="trong-anh">ảnh</div><span class="dau-ngay" data-ngay="2024-05-19"></span></div>
+          </figure>
+          <p class="chu-tay dat" style="right:8%;top:24%;width:30%;text-align:right;transform:rotate(4deg);font-size:4.4cqw">thanh toán bằng cả thanh xuân nha</p>
+          <span class="so-trang-nho">04</span>
+        </div>
+      </div>
+
+      <!-- ============ TỜ 4 ============ -->
+      <div class="to">
+        <!-- Trang 5: Việc muốn làm -->
+        <div class="mat truoc">
+          <div class="trong-trang">
+            <div class="tieu-de-trang">Hứa với nhau.</div>
+            <div class="mono-nho">Trang 05 · tick dần dần</div>
+          </div>
+          <ul class="danh-sach-uoc">
+            <li class="xong"><span class="o-tick"></span><span>Chơi với nhau qua năm thứ <span data-so-nam></span></span></li>
+            <li class="xong"><span class="o-tick"></span><span>Có một album ảnh chung</span></li>
+            <li><span class="o-tick"></span><span>Đi Đà Lạt, chỉ hai đứa</span></li>
+            <li><span class="o-tick"></span><span>Ngắm bình minh ở biển</span></li>
+            <li><span class="o-tick"></span><span>Chụp hết một cuộn film thật</span></li>
+            <li><span class="o-tick"></span><span>Làm phù dâu cho nhau</span></li>
+            <li><span class="o-tick"></span><span>Già rồi vẫn đi cà phê</span></li>
+          </ul>
+          <svg class="hoa-ep" viewBox="0 0 60 130" style="width:13cqw;right:7%;bottom:5%;transform:rotate(18deg)">
+            <path d="M30 128 C27 100 33 70 30 30" stroke="#9C7A6E" stroke-width="1.4" fill="none"/>
+            <ellipse cx="38" cy="86" rx="8" ry="3.2" fill="#BFA096" transform="rotate(35 38 86)"/>
+            <ellipse cx="22" cy="68" rx="7" ry="2.8" fill="#C9AAA0" transform="rotate(-35 22 68)"/>
+            <g fill="#E9A3B6"><circle cx="30" cy="18" r="7"/><circle cx="21" cy="25" r="7"/><circle cx="39" cy="25" r="7"/><circle cx="24" cy="34" r="6"/><circle cx="36" cy="34" r="6"/></g>
+            <circle cx="30" cy="27" r="4" fill="#D9738F"/>
+          </svg>
+          <span class="so-trang-nho">05</span>
+        </div>
+        <!-- Bìa sau -->
+        <div class="mat sau bia">
+          <div class="khung-kim"></div>
+          <div class="noi-dung-bia">
+            <div class="huy-hieu">♡</div>
+            <div class="ten-so" style="font-size:11cqw">còn tiếp…</div>
+            <span class="mono-nho" style="margin-top:5cqw">mấy trang sau, tụi mình viết tiếp nhé</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="dieu-khien-sach">
+    <button class="nut" id="lat-lai">← Lật lại</button>
+    <span class="chi-so" id="chi-so">Bìa</span>
+    <button class="nut" id="lat-toi">Lật tới →</button>
+  </div>
+  <p class="goi-y-vuot">← vuốt ngang để lật trang →</p>
+</section>
+
+<footer class="chan-phim">
+  <div class="tiep">
+    <p class="lon">Cuộn 05<br><em>Phòng tối.</em></p>
+    <a class="nut" href="loichuc.html">Tua tiếp <span class="mui">→</span></a>
+  </div>
+  <div class="duoi"><span>Memory 400 · Frame 04</span><span>Developed with love for <span data-ten></span></span></div>
+</footer>
+
+<script src="js/phim.js"></script>
+<script>
+  const sach = document.getElementById("sach");
+  const cacTo = [...sach.querySelectorAll(".to")];
+  const N = cacTo.length;
+  const nutLai = document.getElementById("lat-lai");
+  const nutToi = document.getElementById("lat-toi");
+  const chiSo = document.getElementById("chi-so");
+  const laDienThoai = () => matchMedia("(max-width: 760px)").matches;
+  let daLat = 0;
+
+  function capNhat(toDangLat) {
+    cacTo.forEach((to, i) => {
+      const lat = i < daLat;
+      to.classList.toggle("lat", lat);
+      to.style.zIndex = lat ? i + 1 : N - i;
+    });
+    // Tờ đang lật nằm trên cùng trong lúc chuyển động
+    if (toDangLat != null) {
+      cacTo[toDangLat].style.zIndex = N + 5;
+      setTimeout(() => capNhat(), 1100);
+    }
+    sach.classList.toggle("dong-dau", daLat === 0);
+    sach.classList.toggle("dong-cuoi", daLat === N);
+    chiSo.textContent = daLat === 0 ? "Bìa" : daLat === N ? "Bìa sau" : `Trang ${String(2 * daLat - 2).padStart(2, "0")} — ${String(2 * daLat - 1).padStart(2, "0")}`.replace("Trang 00 —", "Trang lót —");
+    nutLai.disabled = daLat === 0;
+    nutToi.disabled = daLat === N;
+  }
+  function latToi() { if (daLat < N) { daLat++; capNhat(daLat - 1); } }
+  function latLai() { if (daLat > 0) { daLat--; capNhat(daLat); } }
+
+  nutToi.addEventListener("click", latToi);
+  nutLai.addEventListener("click", latLai);
+  addEventListener("keydown", e => {
+    if (e.key === "ArrowRight") latToi();
+    if (e.key === "ArrowLeft") latLai();
+  });
+  // Bấm mặt trước (bên phải) để lật tới, mặt sau (bên trái) để lật lại
+  let vuaVuot = false;
+  sach.addEventListener("click", e => {
+    if (laDienThoai() || vuaVuot) { vuaVuot = false; return; }
+    const mat = e.target.closest(".mat");
+    if (!mat) return;
+    mat.classList.contains("truoc") ? latToi() : latLai();
+  });
+  // Vuốt trên máy tính bảng
+  let x0 = null;
+  sach.addEventListener("pointerdown", e => { x0 = e.clientX; });
+  sach.addEventListener("pointerup", e => {
+    if (x0 == null || laDienThoai()) return;
+    const dx = e.clientX - x0; x0 = null;
+    if (Math.abs(dx) > 60) { vuaVuot = true; dx < 0 ? latToi() : latLai(); }
+  });
+  capNhat();
+</script>
+</body>
+</html>

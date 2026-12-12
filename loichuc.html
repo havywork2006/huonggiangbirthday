@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lá thư · Memory 400</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Playfair+Display:ital,wght@0,400..700;1,400..700&family=IBM+Plex+Mono:wght@500;600&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/phim.css">
+</head>
+<body class="phong-toi">
+<div class="den-do"></div>
+
+<header class="mo-cuon">
+  <div>
+    <span class="mono hien">Cuộn 05 · Phòng tối</span>
+    <h1 class="tieu-de hien tre-1">Có những điều<br><em>cần tráng chậm.</em></h1>
+  </div>
+  <p class="dan hien tre-2">
+    Lá thư này đang nằm trong khay thuốc tráng, dưới ánh đèn đỏ.
+    Bấm "Tráng thư" rồi chờ chữ hiện ra từ từ, như ảnh film vậy.
+  </p>
+</header>
+
+<main class="khay">
+  <div class="chau hien">
+    <article class="giay-anh" id="giay-anh">
+      <div class="dau-thu hien-dan"><span>Gửi <span data-ten></span></span><span data-ngay-sinh></span></div>
+      <p class="gui hien-dan"><span data-ten></span> thân mến,</p>
+
+      <!-- ===== VIẾT THƯ Ở ĐÂY: mỗi đoạn một thẻ <p class="hien-dan"> ===== -->
+      <div class="than-thu">
+        <p class="hien-dan">Chúc mừng sinh nhật cậu. Vậy là tụi mình đã chơi với nhau từ năm 2021, tính ra cũng ngần ấy năm rồi. Nhiều chuyện đã xảy ra: vui có, buồn có, giận nhau cũng có. Nhưng cuối cùng thì vẫn là hai đứa.</p>
+        <p class="hien-dan">Đây là chỗ để bạn viết những điều thật lòng nhất. Cậu ấy có ý nghĩa thế nào với bạn, khoảnh khắc nào làm bạn biết đây là một người bạn đặc biệt, và những điều bạn chưa từng nói.</p>
+        <p class="hien-dan noi-bat">Câu quan trọng nhất trong thư, đặt ở đây cho nổi bật.</p>
+        <p class="hien-dan">Và những điều bạn mong cho cậu ấy ở tuổi mới: sức khỏe, bình yên, những ước mơ đang theo đuổi.</p>
+        <p class="hien-dan">Cảm ơn vì đã xuất hiện, và đã ở lại.</p>
+      </div>
+
+      <div class="ky hien-dan">
+        <span class="mono" style="color:var(--chu-nhat)">Thương,</span>
+        <span class="ten-ky" data-ten-minh></span>
+      </div>
+    </article>
+  </div>
+  <div class="goi-y">
+    <button class="nut" id="nut-trang">Tráng thư</button>
+  </div>
+</main>
+
+<!-- Dây phơi ảnh: lời chúc của mọi người (xóa section này nếu không cần) -->
+<section class="day-phoi">
+  <div class="dau">
+    <span class="mono hien" style="color:rgba(243,220,213,.6)">Đang phơi khô</span>
+    <h2 class="hien tre-1">Thêm vài lời<br><em>từ những người thương cậu.</em></h2>
+  </div>
+  <div class="soi-day"></div>
+  <div class="hang">
+    <div class="to-phoi hien"><div class="kep"></div><div class="giay-in">
+      <div class="anh-phim"><div class="trong-anh">ảnh bạn A</div></div>
+      <p>“Chúc cậu tuổi mới thật nhiều niềm vui và luôn được là chính mình.”</p><span>— Bạn A</span>
+    </div></div>
+    <div class="to-phoi hien tre-1"><div class="kep"></div><div class="giay-in">
+      <div class="anh-phim"><div class="trong-anh">ảnh bạn B</div></div>
+      <p>“Mong mọi điều cậu ước đều thành sự thật.”</p><span>— Bạn B</span>
+    </div></div>
+    <div class="to-phoi hien tre-2"><div class="kep"></div><div class="giay-in">
+      <div class="anh-phim"><div class="trong-anh">ảnh bạn C</div></div>
+      <p>“Năm nay nhớ đối xử tốt với bản thân hơn nhé.”</p><span>— Bạn C</span>
+    </div></div>
+    <div class="to-phoi hien tre-3"><div class="kep"></div><div class="giay-in">
+      <div class="anh-phim"><div class="trong-anh">ảnh bạn D</div></div>
+      <p>“Luôn rực rỡ, luôn bình yên.”</p><span>— Bạn D</span>
+    </div></div>
+  </div>
+</section>
+
+<footer class="chan-phim" style="background:#130509">
+  <div class="tiep">
+    <p class="lon">Cuộn cuối<br><em>Kiểu cuối.</em></p>
+    <a class="nut" href="banhkem.html">Tua tiếp <span class="mui">→</span></a>
+  </div>
+  <div class="duoi"><span>Memory 400 · Frame 05</span><span>Developed with love for <span data-ten></span></span></div>
+</footer>
+
+<script src="js/phim.js"></script>
+<script>
+  const giay = document.getElementById("giay-anh");
+  const nut = document.getElementById("nut-trang");
+  /* Mỗi đoạn hiện ra chậm dần, đoạn sau trễ hơn đoạn trước */
+  giay.querySelectorAll(".hien-dan").forEach((el, i) => el.style.transitionDelay = (i * 0.9) + "s");
+  nut.addEventListener("click", () => {
+    giay.classList.add("trang");
+    nut.textContent = "Đang tráng…";
+    nut.disabled = true;
+    const tong = giay.querySelectorAll(".hien-dan").length * 900 + 2000;
+    setTimeout(() => nut.parentElement.style.display = "none", tong);
+  });
+</script>
+</body>
+</html>

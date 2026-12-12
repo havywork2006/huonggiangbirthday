@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Album · Memory 400</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Playfair+Display:ital,wght@0,400..700;1,400..700&family=IBM+Plex+Mono:wght@500;600&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/phim.css">
+</head>
+<body>
+
+<header class="mo-cuon">
+  <div>
+    <span class="mono hien">Cuộn 03 · Contact sheet</span>
+    <h1 class="tieu-de hien tre-1">Tờ in thử<br><em>của tụi mình.</em></h1>
+  </div>
+  <p class="dan hien tre-2">
+    Hồi xưa rửa phim xong, người ta in cả cuộn lên một tờ để chọn ảnh. Mấy tấm khoanh đỏ là tấm tớ thích nhất.
+    Bấm vào khung nào để xem bản in lớn.
+  </p>
+</header>
+
+<main style="padding:0 var(--le)">
+  <div class="to-tiep-xuc hien">
+    <div class="tieu-de-to">
+      <b>Tụi mình, <span data-nam-quen></span> — <span data-nam-nay></span></b>
+      <span>Memory 400 · 36 exp · Contact sheet No. 01</span>
+    </div>
+    <div id="cac-dai"></div>
+  </div>
+</main>
+
+<!-- Bản in phóng to -->
+<div class="ban-in" id="ban-in">
+  <button class="nut dong">Đóng ✕</button>
+  <figure class="anh-in">
+    <div class="anh-phim" id="in-anh"></div>
+    <figcaption><em id="in-chu"></em><span id="in-so"></span></figcaption>
+  </figure>
+</div>
+
+<footer class="chan-phim">
+  <div class="tiep">
+    <p class="lon">Cuộn 04<br><em>Sổ tay.</em></p>
+    <a class="nut" href="sotay.html">Tua tiếp <span class="mui">→</span></a>
+  </div>
+  <div class="duoi"><span>Memory 400 · Frame 03</span><span>Developed with love for <span data-ten></span></span></div>
+</footer>
+
+<script src="js/phim.js"></script>
+<script>
+  /* =========================================================
+     DANH SÁCH ẢNH: thêm/bớt thoải mái (4 ảnh = 1 dải phim)
+     anh:  đường dẫn ảnh, để "" nếu chưa có
+     chu:  chú thích
+     ngay: ngày chụp (năm-tháng-ngày), hiện thành số in màu cam
+     chon: true để khoanh đỏ (tấm yêu thích)
+     ========================================================= */
+  const ALBUM = [
+    { anh: "", chu: "Mặt mộc, không filter", ngay: "2021-09-15" },
+    { anh: "", chu: "Lần đầu đi cà phê", ngay: "2021-11-02", chon: true },
+    { anh: "", chu: "Ăn là chân ái", ngay: "2022-03-02" },
+    { anh: "", chu: "Chụp lén, đừng giận", ngay: "2022-07-20" },
+    { anh: "", chu: "Biển, gió, và tụi mình", ngay: "2023-01-28", chon: true },
+    { anh: "", chu: "Hôm đó mưa rất to", ngay: "2023-10-10" },
+    { anh: "", chu: "Pose chuẩn chưa", ngay: "2024-02-14" },
+    { anh: "", chu: "Đừng cười", ngay: "2024-05-19" },
+    { anh: "", chu: "Một buổi chiều bình thường", ngay: "2025-04-01" },
+    { anh: "", chu: "Tốt nghiệp rồi nè", ngay: "2025-08-08", chon: true },
+    { anh: "", chu: "Đi đâu cũng có nhau", ngay: "2026-06-30" },
+    { anh: "", chu: "Gần đây nhất", ngay: "2026-11-20" },
+  ];
+
+  const cacDai = document.getElementById("cac-dai");
+  for (let d = 0; d < ALBUM.length; d += 4) {
+    const dai = document.createElement("div");
+    dai.className = "dai-am";
+    ALBUM.slice(d, d + 4).forEach((a, k) => {
+      const i = d + k;
+      const o = document.createElement("div");
+      o.className = "khung-nho" + (a.chon ? " chon" : "");
+      o.dataset.bam = "";
+      o.innerHTML = `
+        <span class="vach">${i + 1}   ${i + 1}A</span>
+        ${a.chon ? '<span class="dau-chon">✓</span>' : ""}
+        <div class="anh-phim">${oAnh(a.anh, "kiểu " + (i + 1))}<span class="dau-ngay">${ngayIn(a.ngay)}</span></div>
+        <p class="ghi-chu">${a.chu}</p>`;
+      o.addEventListener("click", () => moBanIn(a, i));
+      dai.appendChild(o);
+    });
+    cacDai.appendChild(dai);
+  }
+
+  const banIn = document.getElementById("ban-in");
+  function moBanIn(a, i) {
+    document.getElementById("in-anh").innerHTML = oAnh(a.anh, "kiểu " + (i + 1)) + `<span class="dau-ngay">${ngayIn(a.ngay)}</span>`;
+    document.getElementById("in-chu").textContent = a.chu;
+    document.getElementById("in-so").textContent = `Kiểu ${String(i + 1).padStart(2, "0")} · ${a.ngay.slice(0, 4)}`;
+    chopFlash();
+    banIn.classList.add("mo");
+  }
+  banIn.addEventListener("click", () => banIn.classList.remove("mo"));
+  addEventListener("keydown", e => { if (e.key === "Escape") banIn.classList.remove("mo"); });
+</script>
+</body>
+</html>

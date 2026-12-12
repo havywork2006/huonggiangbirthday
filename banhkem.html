@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kiểu cuối · Memory 400</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Playfair+Display:ital,wght@0,400..700;1,400..700&family=IBM+Plex+Mono:wght@500;600&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/phim.css">
+</head>
+<body class="toi">
+
+<header class="mo-cuon">
+  <div>
+    <span class="mono hien">Cuộn 06 · Kiểu cuối cùng</span>
+    <h1 class="tieu-de hien tre-1">Ước một điều,<br><em>rồi bấm máy.</em></h1>
+  </div>
+  <p class="dan hien tre-2">
+    Còn đúng một kiểu trong cuộn phim, và lần này nhân vật chính là cậu. Cho phép camera trước,
+    thổi tắt nến (bằng micro hoặc chạm vào ngọn lửa), rồi bấm chụp để giữ lại khoảnh khắc này.
+  </p>
+</header>
+
+<main class="kieu-cuoi">
+  <div class="khung-ngam hien" id="khung-ngam">
+    <div class="anh-sang"></div>
+    <!-- Hình camera trước (hiện khi được cho phép) -->
+    <video class="cam-truoc" id="cam" autoplay playsinline muted></video>
+    <div class="canh">
+      <div class="banh">
+        <div class="hang-nen" id="hang-nen"></div>
+        <div class="tang tang-tren"></div>
+        <div class="tang tang-duoi"></div>
+        <div class="dia"></div>
+      </div>
+    </div>
+    <div class="goc"></div>
+    <div class="thong-so tren">
+      <span><span class="cham-do"></span>LOW LIGHT · ISO 800</span>
+      <span>f/1.8 · 1/60</span>
+      <span class="so-kieu" id="so-kieu">23</span>
+    </div>
+    <div class="thong-so duoi">
+      <span>MAKE A WISH</span>
+      <span class="thang-do"><span>-2</span><span>··</span><span class="kim">▲-1</span><span>··</span><span>0</span><span>··</span><span>+1</span></span>
+      <span class="dau-ngay" data-ngay-sinh></span>
+    </div>
+  </div>
+
+  <div class="bang-dieu-khien">
+    <div class="trai">
+      <button class="nut" id="nut-cam" style="display:none">Bật camera</button>
+      <button class="nut" id="nut-micro">Thổi vào micro</button>
+      <button class="nut" id="nut-thoi">Thổi tắt nến</button>
+    </div>
+    <span class="trang-thai" id="trang-thai">Chạm vào ngọn lửa để thổi</span>
+    <button class="nut-chup" id="nut-chup" aria-label="Bấm chụp"></button>
+  </div>
+
+  <!-- Ảnh in ra sau khi chụp -->
+  <div class="anh-ra" id="anh-ra">
+    <!-- Ảnh chụp từ camera (tạo bằng JS) -->
+    <div class="anh-tu-cam" id="anh-tu-cam">
+      <img id="anh-chup" alt="Ảnh sinh nhật vừa chụp">
+      <div class="nut-anh">
+        <a class="nut" id="nut-luu" download>Lưu ảnh ↓</a>
+        <button class="nut" id="nut-chia-se" style="display:none">Chia sẻ / Lưu vào Ảnh</button>
+        <button class="nut" id="nut-chup-lai">Chụp lại ↺</button>
+      </div>
+    </div>
+    <figure class="anh-in" id="anh-mac-dinh">
+      <div class="anh-phim">
+        <div class="phim-dang-trang" style="position:absolute;inset:0">
+          <!-- Có thể thay bằng ảnh hai đứa: <img src="anh/tui-minh.jpg" alt=""> -->
+          <div class="trong-anh"></div>
+        </div>
+        <div class="loi">
+          <span class="mono">Kiểu 24 / 24</span>
+          <h2>Happy Birthday,<br><span data-ten></span></h2>
+          <span class="mono"><span data-nam-quen></span> — mãi mãi</span>
+        </div>
+        <span class="dau-ngay" data-ngay-sinh></span>
+      </div>
+      <figcaption>Tuổi mới, chúc cậu luôn khỏe, luôn bình yên, và làm gì cũng thuận. Dù có chuyện gì, cứ nhớ là tớ vẫn ở đây. <br>— <span data-ten-minh></span></figcaption>
+    </figure>
+    <div class="het-phim">
+      <div class="lcd">24/24 · HẾT PHIM</div>
+      <p class="mono" style="color:var(--ho-phach);margin:14px 0 34px">Nhưng tụi mình sẽ mua cuộn mới</p>
+      <a class="nut" href="index.html">Xem lại từ đầu ↺</a>
+    </div>
+  </div>
+</main>
+
+<footer class="chan-phim" style="background:#1A0E13">
+  <div class="tiep">
+    <p class="lon">With love,<br><em data-ten-minh></em></p>
+  </div>
+  <div class="duoi"><span>Memory 400 · Frame 06 · End of roll</span><span>Developed with love for <span data-ten></span></span></div>
+</footer>
+
+<script src="js/phim.js"></script>
+<script>
+  const SO_NEN = 5;
+
+  const hangNen = document.getElementById("hang-nen");
+  const trangThai = document.getElementById("trang-thai");
+  const nutChup = document.getElementById("nut-chup");
+  for (let i = 0; i < SO_NEN; i++) {
+    const n = document.createElement("div");
+    n.className = "nen";
+    n.dataset.bam = "";
+    n.innerHTML = '<div class="lua"></div><div class="khoi"></div>';
+    n.style.height = [78, 92, 100, 92, 78][i % 5] + "px";
+    n.addEventListener("click", () => thoiNen(n));
+    hangNen.appendChild(n);
+  }
+  const dsNen = [...hangNen.children];
+
+  function thoiNen(n) {
+    if (n.classList.contains("tat")) return;
+    n.classList.add("tat");
+    const conLai = dsNen.filter(x => !x.classList.contains("tat")).length;
+    trangThai.textContent = conLai ? `Còn ${conLai} ngọn` : "Giờ bấm máy đi →";
+    if (!conLai) tatHet();
+  }
+
+  function tatHet() {
+    tatMicro();
+    document.getElementById("khung-ngam").classList.add("tat-het");
+    document.getElementById("nut-micro").style.display = "none";
+    document.getElementById("nut-thoi").style.display = "none";
+    nutChup.classList.add("san-sang");
+  }
+
+  document.getElementById("nut-thoi").addEventListener("click", () => {
+    dsNen.forEach((n, i) => setTimeout(() => thoiNen(n), i * 220));
+  });
+
+  /* =========================================================
+     CAMERA TRƯỚC
+     ========================================================= */
+  const khungNgam = document.getElementById("khung-ngam");
+  const video = document.getElementById("cam");
+  const nutCam = document.getElementById("nut-cam");
+  let luongCam = null;
+
+  async function batCamera() {
+    if (!navigator.mediaDevices?.getUserMedia) {
+      trangThai.textContent = "Trình duyệt không mở được camera ở địa chỉ này";
+      return;
+    }
+    try {
+      trangThai.textContent = "Đang mở camera trước…";
+      luongCam = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: "user", width: { ideal: 1280 }, height: { ideal: 1280 } },
+        audio: false,
+      });
+      video.srcObject = luongCam;
+      await video.play();
+      khungNgam.classList.add("co-cam");
+      nutCam.style.display = "none";
+      trangThai.textContent = "Ước đi, rồi thổi nến nhé";
+    } catch (loi) {
+      nutCam.style.display = "";
+      trangThai.textContent = "Chưa có quyền camera, bấm “Bật camera” để thử lại";
+    }
+  }
+  nutCam.addEventListener("click", batCamera);
+  batCamera(); // xin quyền ngay khi vào trang
+  addEventListener("pagehide", () => luongCam?.getTracks().forEach(t => t.stop()));
+
+  /* =========================================================
+     TẠO ẢNH: khung ảnh in film + lọc màu hồng + ngày in cam
+     ========================================================= */
+  async function taoAnh() {
+    await Promise.all([
+      document.fonts.load('italic 70px "Playfair Display"'),
+      document.fonts.load('40px "VT323"'),
+      document.fonts.load('500 24px "IBM Plex Mono"'),
+    ]).catch(() => {});
+
+    const W = 1200, VIEN = 64, AW = W - VIEN * 2, AH = Math.round(AW * 5 / 4), DUOI = 250;
+    const c = document.createElement("canvas");
+    c.width = W; c.height = VIEN + AH + DUOI;
+    const g = c.getContext("2d");
+
+    // Giấy ảnh
+    g.fillStyle = "#FFF7F7";
+    g.fillRect(0, 0, c.width, c.height);
+
+    // Cắt khung hình camera theo tỉ lệ 4:5, lật gương như lúc nhìn
+    const vw = video.videoWidth, vh = video.videoHeight;
+    const tiLe = AW / AH;
+    let sw = vw, sh = vw / tiLe;
+    if (sh > vh) { sh = vh; sw = vh * tiLe; }
+    const sx = (vw - sw) / 2, sy = (vh - sh) / 2;
+    g.save();
+    g.beginPath(); g.rect(VIEN, VIEN, AW, AH); g.clip();
+    g.filter = "sepia(.14) saturate(1.1) contrast(.93) brightness(1.07) hue-rotate(-10deg)";
+    g.translate(VIEN + AW, VIEN); g.scale(-1, 1);
+    g.drawImage(video, sx, sy, sw, sh, 0, 0, AW, AH);
+    g.setTransform(1, 0, 0, 1, 0, 0);
+    g.filter = "none";
+
+    // Phủ hồng phấn
+    g.globalCompositeOperation = "screen";
+    g.fillStyle = "rgba(255,185,205,.16)";
+    g.fillRect(VIEN, VIEN, AW, AH);
+    // Vệt lóa sáng góc
+    let lo = g.createRadialGradient(VIEN + AW * 0.95, VIEN + AH * 0.05, 0, VIEN + AW * 0.95, VIEN + AH * 0.05, AW * 0.6);
+    lo.addColorStop(0, "rgba(255,140,170,.55)"); lo.addColorStop(1, "rgba(255,140,170,0)");
+    g.fillStyle = lo; g.fillRect(VIEN, VIEN, AW, AH);
+    lo = g.createRadialGradient(VIEN, VIEN + AH, 0, VIEN, VIEN + AH, AW * 0.5);
+    lo.addColorStop(0, "rgba(255,170,120,.35)"); lo.addColorStop(1, "rgba(255,170,120,0)");
+    g.fillStyle = lo; g.fillRect(VIEN, VIEN, AW, AH);
+    g.globalCompositeOperation = "source-over";
+
+    // Viền tối nhẹ
+    const vt = g.createRadialGradient(VIEN + AW / 2, VIEN + AH / 2, AW * 0.35, VIEN + AW / 2, VIEN + AH / 2, AW * 0.85);
+    vt.addColorStop(0, "rgba(60,20,40,0)"); vt.addColorStop(1, "rgba(60,20,40,.28)");
+    g.fillStyle = vt; g.fillRect(VIEN, VIEN, AW, AH);
+
+    // Hạt phim
+    const hat = document.createElement("canvas"); hat.width = hat.height = 160;
+    const hg = hat.getContext("2d"), du = hg.createImageData(160, 160);
+    for (let i = 0; i < du.data.length; i += 4) {
+      const v = Math.random() * 255;
+      du.data[i] = du.data[i + 1] = du.data[i + 2] = v; du.data[i + 3] = 22;
+    }
+    hg.putImageData(du, 0, 0);
+    g.fillStyle = g.createPattern(hat, "repeat"); g.fillRect(VIEN, VIEN, AW, AH);
+    g.restore();
+
+    // Ngày in màu cam
+    g.font = '58px "VT323", monospace';
+    g.textAlign = "right"; g.textBaseline = "bottom";
+    g.shadowColor = "rgba(255,100,0,.9)"; g.shadowBlur = 14;
+    g.fillStyle = "#FF8C66";
+    g.fillText(ngayIn(CAU_HINH.ngaySinh), VIEN + AW - 34, VIEN + AH - 24);
+    g.shadowBlur = 0;
+
+    // Chữ ở viền dưới
+    g.textAlign = "left"; g.textBaseline = "alphabetic";
+    g.fillStyle = "#3A2530";
+    g.font = 'italic 70px "Playfair Display", Georgia, serif';
+    g.fillText(`Happy Birthday, ${CAU_HINH.ten}`, VIEN, VIEN + AH + 115, AW);
+    g.fillStyle = "#8E6F7A";
+    g.font = '500 24px "IBM Plex Mono", monospace';
+    g.fillText(`MEMORY 400 ♡ KIỂU 24/24 · BESTIE SINCE ${NAM_QUEN}`.toUpperCase(), VIEN, VIEN + AH + 175, AW);
+    g.fillStyle = "#D9738F";
+    g.textAlign = "right";
+    g.fillText(`— ${CAU_HINH.tenMinh}`, VIEN + AW, VIEN + AH + 175);
+
+    return new Promise(ok => c.toBlob(ok, "image/jpeg", 0.92));
+  }
+
+  /* =========================================================
+     BẤM CHỤP
+     ========================================================= */
+  const anhRa = document.getElementById("anh-ra");
+  const anhTuCam = document.getElementById("anh-tu-cam");
+  const anhMacDinh = document.getElementById("anh-mac-dinh");
+  const nutLuu = document.getElementById("nut-luu");
+  const nutChiaSe = document.getElementById("nut-chia-se");
+  let fileAnh = null, urlAnh = null;
+
+  nutChup.addEventListener("click", async () => {
+    if (!nutChup.classList.contains("san-sang")) return;
+    nutChup.classList.remove("san-sang");
+    chopFlash();
+    document.getElementById("so-kieu").textContent = "24";
+    trangThai.textContent = "Đang in ảnh…";
+
+    const coCam = luongCam && video.videoWidth > 0;
+    if (coCam) {
+      const blob = await taoAnh();
+      if (urlAnh) URL.revokeObjectURL(urlAnh);
+      urlAnh = URL.createObjectURL(blob);
+      const tenFile = `sinh-nhat-${CAU_HINH.ten.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/gi, "d").replace(/\s+/g, "-").toLowerCase()}.jpg`;
+      fileAnh = new File([blob], tenFile, { type: "image/jpeg" });
+      document.getElementById("anh-chup").src = urlAnh;
+      nutLuu.href = urlAnh;
+      nutLuu.download = tenFile;
+      nutChiaSe.style.display = navigator.canShare?.({ files: [fileAnh] }) ? "" : "none";
+      anhTuCam.style.display = "block";
+      anhMacDinh.style.display = "none";
+    } else {
+      anhTuCam.style.display = "none";
+      anhMacDinh.style.display = "";
+    }
+
+    setTimeout(() => {
+      anhRa.classList.remove("hien-ra", "da-trang"); void anhRa.offsetWidth;
+      anhRa.classList.add("hien-ra");
+      anhRa.scrollIntoView({ behavior: "smooth", block: "start" });
+      setTimeout(() => anhRa.classList.add("da-trang"), 600);
+      trangThai.textContent = coCam ? "Đã chụp ✦ lưu ảnh ở bên dưới" : "Đã chụp ✦";
+    }, 700);
+  });
+
+  nutChiaSe.addEventListener("click", async () => {
+    try { await navigator.share({ files: [fileAnh], title: "Happy Birthday ♡" }); } catch {}
+  });
+
+  document.getElementById("nut-chup-lai").addEventListener("click", () => {
+    khungNgam.scrollIntoView({ behavior: "smooth", block: "center" });
+    nutChup.classList.add("san-sang");
+    trangThai.textContent = "Sẵn sàng, cười lên nào";
+  });
+
+  /* Thổi bằng micro */
+  let hen = null, ngatMicro = null;
+  document.getElementById("nut-micro").addEventListener("click", async () => {
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const ctx = new AudioContext();
+      const phanTich = ctx.createAnalyser();
+      phanTich.fftSize = 512;
+      ctx.createMediaStreamSource(stream).connect(phanTich);
+      const du = new Uint8Array(phanTich.frequencyBinCount);
+      trangThai.textContent = "Thổi nhẹ vào micro…";
+      let dem = 0;
+      hen = setInterval(() => {
+        phanTich.getByteFrequencyData(du);
+        const tb = du.reduce((a, b) => a + b, 0) / du.length;
+        if (tb > 45 && ++dem % 4 === 0) {
+          const n = dsNen.find(x => !x.classList.contains("tat"));
+          if (n) thoiNen(n);
+        }
+      }, 60);
+      ngatMicro = () => { stream.getTracks().forEach(t => t.stop()); ctx.close(); };
+    } catch {
+      trangThai.textContent = "Không mở được micro, chạm vào ngọn lửa nhé";
+    }
+  });
+  function tatMicro() { clearInterval(hen); if (ngatMicro) ngatMicro(); }
+</script>
+</body>
+</html>
