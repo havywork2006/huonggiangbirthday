@@ -36,6 +36,7 @@
       </div>
     </div>
     <div class="goc"></div>
+    <div class="dem-nguoc" id="dem-nguoc"></div>
     <div class="thong-so tren">
       <span><span class="cham-do"></span>LOW LIGHT · ISO 800</span>
       <span>f/1.8 · 1/60</span>
@@ -51,6 +52,7 @@
   <div class="bang-dieu-khien">
     <div class="trai">
       <button class="nut" id="nut-cam" style="display:none">Bật camera</button>
+      <button class="nut" id="nut-hen-gio" style="display:none">Hẹn giờ: tắt</button>
       <button class="nut" id="nut-micro">Thổi vào micro</button>
       <button class="nut" id="nut-thoi">Thổi tắt nến</button>
     </div>
@@ -160,7 +162,10 @@
       await video.play();
       khungNgam.classList.add("co-cam");
       nutCam.style.display = "none";
-      trangThai.textContent = "Ước đi, rồi thổi nến nhé";
+      nutHenGio.style.display = "";
+      nutChup.classList.add("san-sang");
+      trangThai.textContent = "Canh góc với bánh rồi bấm chụp, nến cháy hay tắt đều được";
+      setTimeout(() => khungNgam.scrollIntoView({ behavior: "smooth", block: "center" }), 300);
     } catch (loi) {
       nutCam.style.display = "";
       trangThai.textContent = "Chưa có quyền camera, bấm “Bật camera” để thử lại";
@@ -169,6 +174,89 @@
   nutCam.addEventListener("click", batCamera);
   batCamera(); // xin quyền ngay khi vào trang
   addEventListener("pagehide", () => luongCam?.getTracks().forEach(t => t.stop()));
+
+  /* =========================================================
+     VẼ BÁNH KEM LÊN ẢNH (theo vị trí thật của bánh trên màn hình)
+     ========================================================= */
+  function veBanh(g, vf, s) {
+    const doi = el => {
+      const r = el.getBoundingClientRect();
+      const k = el.offsetWidth ? r.width / el.offsetWidth : 1; // bánh đang được thu nhỏ bao nhiêu
+      return { x: (r.left - vf.left) * s, y: (r.top - vf.top) * s, w: r.width * s, h: r.height * s, k: k * s };
+    };
+    const chuyenNgang = (r, cacMau) => {
+      const gr = g.createLinearGradient(r.x, 0, r.x + r.w, 0);
+      cacMau.forEach(([p, m]) => gr.addColorStop(p, m));
+      return gr;
+    };
+    const hoPhach = getComputedStyle(document.documentElement).getPropertyValue("--ho-phach").trim() || "#F2B6A6";
+
+    // Bóng đổ dưới đĩa
+    const dia = doi(document.querySelector(".kieu-cuoi .dia"));
+    g.fillStyle = "rgba(20,5,10,.3)";
+    g.beginPath(); g.ellipse(dia.x + dia.w / 2, dia.y + dia.h * 1.2, dia.w * 0.56, dia.h * 1.6, 0, 0, Math.PI * 2); g.fill();
+
+    // Hai tầng bánh
+    [[".kieu-cuoi .tang-duoi", [[0, "#E39BAE"], [.45, "#F7C5D2"], [1, "#DA8EA3"]]],
+     [".kieu-cuoi .tang-tren", [[0, "#F3D9DD"], [.45, "#FFF1F2"], [1, "#EBCBD1"]]]].forEach(([sel, mau]) => {
+      const t = doi(document.querySelector(sel));
+      const bo = 4 * t.k;
+      g.fillStyle = chuyenNgang(t, mau);
+      g.beginPath();
+      g.roundRect ? g.roundRect(t.x, t.y, t.w, t.h, [bo, bo, 0, 0]) : g.rect(t.x, t.y, t.w, t.h);
+      g.fill();
+      g.fillStyle = "rgba(255,255,255,.35)";               // lớp kem sáng trên mặt
+      g.fillRect(t.x, t.y, t.w, 9 * t.k);
+      g.globalAlpha = .7; g.fillStyle = hoPhach;           // đường chỉ giữa tầng
+      g.fillRect(t.x, t.y + t.h / 2, t.w, Math.max(1, t.k));
+      g.globalAlpha = 1;
+    });
+
+    // Đĩa
+    g.fillStyle = chuyenNgang(dia, [[0, "#8E6E4C"], [.45, hoPhach], [1, "#8E6E4C"]]);
+    g.beginPath();
+    g.moveTo(dia.x, dia.y); g.lineTo(dia.x + dia.w, dia.y);
+    g.ellipse(dia.x + dia.w / 2, dia.y, dia.w / 2, dia.h, 0, 0, Math.PI);
+    g.closePath(); g.fill();
+
+    // Nến + lửa
+    let conChay = false, tamX = 0, tamY = 0;
+    dsNen.forEach(n => {
+      const r = doi(n);
+      g.fillStyle = chuyenNgang(r, [[0, "#E2D2C2"], [.5, "#FBF5EC"], [1, "#D5C1AE"]]);
+      g.fillRect(r.x, r.y, r.w, r.h);
+      g.fillStyle = "#3a2a2a";                              // bấc nến
+      g.fillRect(r.x + r.w / 2 - r.k / 2, r.y - 8 * r.k, Math.max(1, r.k), 8 * r.k);
+      if (n.classList.contains("tat")) return;
+      conChay = true;
+      const f = doi(n.querySelector(".lua"));
+      const cx = f.x + f.w / 2, day = f.y + f.h, nua = f.w / 2;
+      tamX = cx; tamY = f.y + f.h / 2;
+      g.save();
+      g.shadowColor = "rgba(255,190,110,.95)"; g.shadowBlur = 22 * r.k;
+      const gr = g.createRadialGradient(cx, f.y + f.h * .85, 0, cx, f.y + f.h * .85, f.h * .8);
+      gr.addColorStop(0, "#fff"); gr.addColorStop(.3, "#FFE3A8"); gr.addColorStop(.62, "#FFB35C"); gr.addColorStop(1, "rgba(255,120,60,0)");
+      g.fillStyle = gr;
+      g.beginPath();
+      g.moveTo(cx, f.y);
+      g.bezierCurveTo(cx + nua * 1.15, f.y + f.h * .45, cx + nua, day, cx, day);
+      g.bezierCurveTo(cx - nua, day, cx - nua * 1.15, f.y + f.h * .45, cx, f.y);
+      g.fill();
+      g.restore();
+    });
+
+    // Ánh nến hắt ấm lên khung hình khi nến còn cháy
+    if (conChay) {
+      const hang = doi(document.getElementById("hang-nen"));
+      const x = hang.x + hang.w / 2, y = hang.y;
+      const r = hang.w * 1.6;
+      const sang = g.createRadialGradient(x, y, 0, x, y, r);
+      sang.addColorStop(0, "rgba(255,180,110,.32)"); sang.addColorStop(1, "rgba(255,180,110,0)");
+      g.globalCompositeOperation = "screen";
+      g.fillStyle = sang; g.fillRect(x - r, y - r, r * 2, r * 2);
+      g.globalCompositeOperation = "source-over";
+    }
+  }
 
   /* =========================================================
      TẠO ẢNH: khung ảnh in film + lọc màu hồng + ngày in cam
@@ -180,7 +268,10 @@
       document.fonts.load('500 24px "IBM Plex Mono"'),
     ]).catch(() => {});
 
-    const W = 1200, VIEN = 64, AW = W - VIEN * 2, AH = Math.round(AW * 5 / 4), DUOI = 250;
+    // Ảnh ra đúng bằng những gì đang thấy trong khung ngắm
+    const vf = khungNgam.getBoundingClientRect();
+    const W = 1200, VIEN = 64, AW = W - VIEN * 2, AH = Math.round(AW * vf.height / vf.width), DUOI = 250;
+    const tiLeVe = AW / vf.width; // 1px trên màn hình = bao nhiêu px trong ảnh
     const c = document.createElement("canvas");
     c.width = W; c.height = VIEN + AH + DUOI;
     const g = c.getContext("2d");
@@ -189,7 +280,7 @@
     g.fillStyle = "#FFF7F7";
     g.fillRect(0, 0, c.width, c.height);
 
-    // Cắt khung hình camera theo tỉ lệ 4:5, lật gương như lúc nhìn
+    // Cắt khung hình camera giống object-fit: cover, lật gương như lúc nhìn
     const vw = video.videoWidth, vh = video.videoHeight;
     const tiLe = AW / AH;
     let sw = vw, sh = vw / tiLe;
@@ -215,6 +306,12 @@
     lo.addColorStop(0, "rgba(255,170,120,.35)"); lo.addColorStop(1, "rgba(255,170,120,0)");
     g.fillStyle = lo; g.fillRect(VIEN, VIEN, AW, AH);
     g.globalCompositeOperation = "source-over";
+
+    // Bánh kem: vẽ đúng vị trí, kích thước đang thấy trên màn hình
+    g.save();
+    g.translate(VIEN, VIEN);
+    veBanh(g, vf, tiLeVe);
+    g.restore();
 
     // Viền tối nhẹ
     const vt = g.createRadialGradient(VIEN + AW / 2, VIEN + AH / 2, AW * 0.35, VIEN + AW / 2, VIEN + AH / 2, AW * 0.85);
@@ -265,9 +362,29 @@
   const nutChiaSe = document.getElementById("nut-chia-se");
   let fileAnh = null, urlAnh = null;
 
+  /* Hẹn giờ 3 giây */
+  const nutHenGio = document.getElementById("nut-hen-gio");
+  const demNguoc = document.getElementById("dem-nguoc");
+  let henGio = false;
+  nutHenGio.addEventListener("click", () => {
+    henGio = !henGio;
+    nutHenGio.textContent = henGio ? "Hẹn giờ: 3 giây" : "Hẹn giờ: tắt";
+    nutHenGio.classList.toggle("dang-bat", henGio);
+  });
+  const doi1s = () => new Promise(ok => setTimeout(ok, 1000));
+
   nutChup.addEventListener("click", async () => {
     if (!nutChup.classList.contains("san-sang")) return;
     nutChup.classList.remove("san-sang");
+    const coCamLuc = luongCam && video.videoWidth > 0;
+    if (henGio && coCamLuc) {
+      for (const so of [3, 2, 1]) {
+        demNguoc.textContent = so;
+        demNguoc.classList.remove("hien-so"); void demNguoc.offsetWidth; demNguoc.classList.add("hien-so");
+        await doi1s();
+      }
+      demNguoc.classList.remove("hien-so");
+    }
     chopFlash();
     document.getElementById("so-kieu").textContent = "24";
     trangThai.textContent = "Đang in ảnh…";
@@ -295,7 +412,8 @@
       anhRa.classList.add("hien-ra");
       anhRa.scrollIntoView({ behavior: "smooth", block: "start" });
       setTimeout(() => anhRa.classList.add("da-trang"), 600);
-      trangThai.textContent = coCam ? "Đã chụp ✦ lưu ảnh ở bên dưới" : "Đã chụp ✦";
+      trangThai.textContent = coCam ? "Đã chụp ✦ lưu ảnh ở bên dưới, hoặc chụp thêm" : "Đã chụp ✦";
+      if (coCam) nutChup.classList.add("san-sang"); // chụp thêm bao nhiêu tấm cũng được
     }, 700);
   });
 
